@@ -3,10 +3,19 @@ import * as Service from "../services/libros.services.js";
 export function listBooks(req, res, next) {
     try {
         const {title, author, year} = req.query;
+        let result = Service.listBooks();
 
-        const result = Service.listBooks({
-            title, author, year
-    });
+        if (title) {
+            result = { data: result.filter(b => b.title.toLowerCase().includes(title.toLowerCase())) };
+        }
+
+        if (author) {
+            result = { data: result.filter(b => b.author.toLowerCase().includes(author.toLowerCase())) };
+        }
+        
+        if (year) {
+            result = { data: result.filter(b => b.year === Number(year)) };
+        }
 
     res.status(200).json({ ok: true, ...result});
     } catch (error) {

@@ -6,7 +6,7 @@ const app = express();
 
 app.use(express.json());
 
-const prefix = "api/v1";
+const prefix = "/api/v1";
 
 app.use(prefix + "/libros", librosRoutes);
 

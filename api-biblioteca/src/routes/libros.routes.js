@@ -8,4 +8,4 @@ router.get("/:id", Books.getBookByID);
 router.post("/", Books.createBook);
 router.delete("/:id", Books.removeBook);
 
-export default librosRoutes;
+export default router;
